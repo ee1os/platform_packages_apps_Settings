@@ -30,6 +30,7 @@ import com.android.settings.SetupWizardUtils;
 import com.android.settings.password.ChooseLockPassword.ChooseLockPasswordFragment.PasswordValidationErrorConverter;
 import com.android.settings.password.ChooseLockPassword.ChooseLockPasswordFragment.ProfileType;
 import com.android.settings.password.ChooseLockSettingsHelper;
+import com.android.settings.security.LayoutPinLength;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 
 import com.google.android.setupcompat.template.FooterBarMixin;
@@ -180,6 +181,13 @@ public class BiometricSecondFactorPinSetupActivity extends FragmentActivity {
             showError(mPinEntry, String.join("\n", new PasswordValidationErrorConverter(this,
                     false /* isAlphaMode */, ProfileType.None, errors)
                     .convertErrorCodeToMessages()));
+            return;
+        }
+        // with a protected space every PIN has the same length, the service refuses others
+        final String lengthError = LayoutPinLength.error(this, pin);
+        if (lengthError != null) {
+            pin.zeroize();
+            showError(mPinEntry, lengthError);
             return;
         }
         try (LockscreenCredential confirmation =
