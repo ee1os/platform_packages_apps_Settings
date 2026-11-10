@@ -22,9 +22,11 @@ import android.os.Bundle
 import android.os.UserManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ext.ExtSettingControllerHelper
 import com.android.settings.flags.Flags
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
@@ -75,7 +77,11 @@ fun AllAppListPage(
     appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
 ) {
     val resetAppDialogPresenter = rememberResetAppDialogPresenter()
-    val matchAnyUser = !rememberContext(::AllAppListModel).dontShowOtherUsersAppsToAdmin()
+    // user 0 of a device with a protected space doesn't list the apps of other users
+    val context = LocalContext.current
+    val otherUsersHidden = remember { ExtSettingControllerHelper.isProtectedSpaceHidden(context) }
+    val matchAnyUser =
+        !rememberContext(::AllAppListModel).dontShowOtherUsersAppsToAdmin() && !otherUsersHidden
     AppListPage(
         title = stringResource(R.string.all_apps),
         listModel = rememberContext(::AllAppListModel),
