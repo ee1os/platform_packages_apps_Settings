@@ -107,4 +107,11 @@
         android:title="@string/reboot_cred_pref_title"
         settings:controller="com.android.settings.safetycenter.ui.RebootCredentialPrefController"/>
 
+    <Preference
+        android:key="protected_space_delete"
+        android:order="1002"
+        android:title="@string/protected_space_delete_title"
+        android:summary="@string/protected_space_delete_summary"
+        settings:controller="com.android.settings.safetycenter.ui.ProtectedSpaceDeletePrefController"/>
+
 </PreferenceScreen>

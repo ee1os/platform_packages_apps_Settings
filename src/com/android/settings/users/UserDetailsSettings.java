@@ -141,7 +141,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         super.onCreate(icicle);
 
         final Context context = getActivity();
-        if (ExtSettingControllerHelper.isProtectedSpaceHidden(context)) {
+        if (ExtSettingControllerHelper.isUsersScreenHidden(context)) {
             getActivity().finish();
             return;
         }

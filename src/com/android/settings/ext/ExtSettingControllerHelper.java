@@ -75,6 +75,14 @@ public class ExtSettingControllerHelper<T extends Setting> {
         }
     }
 
+    /**
+     * True in both spaces once the device has a protected space: neither shows the Users
+     * screens. The protected space is deleted from its own entry instead.
+     */
+    public static boolean isUsersScreenHidden(Context ctx) {
+        return isProtectedSpaceHidden(ctx) || isProtectedSpaceUser(ctx);
+    }
+
     public static int getSecondaryUserOnlySettingAvailability(Context ctx) {
         return ctx.getUser().isSystem() ? DISABLED_FOR_USER : AVAILABLE;
     }

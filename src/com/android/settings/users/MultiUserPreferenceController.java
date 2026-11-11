@@ -36,7 +36,7 @@ public class MultiUserPreferenceController extends BasePreferenceController {
     public int getAvailabilityStatus() {
         return (UserHandle.MU_ENABLED && UserManager.supportsMultipleUsers()
                 && !Utils.isMonkeyRunning()
-                && !ExtSettingControllerHelper.isProtectedSpaceHidden(mContext))
+                && !ExtSettingControllerHelper.isUsersScreenHidden(mContext))
                 ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 

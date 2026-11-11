@@ -44,4 +44,10 @@
     <string name="protected_space_done">Protected space set up</string>
     <string name="protected_space_indicator_title">Protected space icon</string>
     <string name="protected_space_indicator_summary">Show a shield in the status bar while this space is open, so you can tell it from the main space</string>
+    <string name="protected_space_delete_title">Delete protected space</string>
+    <string name="protected_space_delete_summary">Erase this space and go back to the main space</string>
+    <string name="protected_space_delete_description">Everything in this space is erased: its apps, files and accounts. The reboot PIN is removed with it. The duress PIN and password keep working and are then managed from the main space. Nothing in the main space is erased. This can\'t be undone.</string>
+    <string name="protected_space_delete_button">Delete</string>
+    <string name="protected_space_delete_not_now">Can\'t leave this space right now. Try again in a moment.</string>
+    <string name="protected_space_delete_pending">This space is deleted when you leave it or restart the phone.</string>
 </resources>
