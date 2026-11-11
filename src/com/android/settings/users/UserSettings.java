@@ -330,7 +330,7 @@ public class UserSettings extends SettingsPreferenceFragment
         addPreferencesFromResource(R.xml.user_settings);
         final Activity activity = getActivity();
         if (!WizardManagerHelper.isDeviceProvisioned(activity)
-                || ExtSettingControllerHelper.isProtectedSpaceHidden(activity)) {
+                || ExtSettingControllerHelper.isUsersScreenHidden(activity)) {
             activity.finish();
             return;
         }
@@ -2009,7 +2009,8 @@ public class UserSettings extends SettingsPreferenceFragment
                 @Override
                 protected boolean isPageSearchEnabled(Context context) {
                     final UserCapabilities userCaps = UserCapabilities.create(context);
-                    return userCaps.mEnabled;
+                    return userCaps.mEnabled
+                            && !ExtSettingControllerHelper.isUsersScreenHidden(context);
                 }
 
                 @Override
