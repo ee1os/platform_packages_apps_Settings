@@ -27,6 +27,7 @@ import android.os.UserManager
 import android.provider.Settings
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.ext.ExtSettingControllerHelper
 import com.android.settings.flags.Flags
 import com.android.settingslib.RestrictedLockUtilsInternal
 import com.android.settingslib.datastore.Permissions.Companion.anyOf
@@ -59,7 +60,9 @@ class UserSettingsScreenApi :
             if (
                 UserHandle.MU_ENABLED &&
                     UserManager.supportsMultipleUsers() &&
-                    !Utils.isMonkeyRunning()
+                    !Utils.isMonkeyRunning() &&
+                    // with a protected space neither space has the Users screens
+                    !ExtSettingControllerHelper.isUsersScreenHidden(context)
             ) {
                 Allowed
             } else {

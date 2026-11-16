@@ -25,6 +25,7 @@ import android.os.UserHandle
 import android.os.UserManager
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.ext.ExtSettingControllerHelper
 import com.android.settings.flags.Flags
 import com.android.settingslib.datastore.Permissions.Companion.allOf
 import com.android.settingslib.datastore.Permissions.Companion.anyOf
@@ -67,8 +68,10 @@ class UserDetailsSettingsScreenApi :
                         key = "UserDetailsTargetUserId",
                     ) {
                         val um = context.getSystemService(UserManager::class.java)
+                        // with a protected space no user is listed, in either space
+                        val hidden = ExtSettingControllerHelper.isUsersScreenHidden(context)
                         um.aliveUsers
-                            ?.filter { it.isUiSwitchableHumanUser() }
+                            ?.filter { !hidden && it.isUiSwitchableHumanUser() }
                             ?.map { userInfo ->
                                 GeneratedValue(
                                     value = Integer.toString(userInfo.id).safe(),
@@ -89,7 +92,8 @@ class UserDetailsSettingsScreenApi :
             if (
                 !(UserHandle.MU_ENABLED &&
                     UserManager.supportsMultipleUsers() &&
-                    !Utils.isMonkeyRunning())
+                    !Utils.isMonkeyRunning()) ||
+                    ExtSettingControllerHelper.isUsersScreenHidden(context)
             ) {
                 HardwareUnsupported(R.string.user_details_settings_unsupported)
             } else if (
